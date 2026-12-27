@@ -1,0 +1,108 @@
+body {
+    margin: 0;
+    background-color: #F85E00;
+}
+
+.box-style {
+    border-radius: 10px;
+    box-shadow: 9px 7px 6px rgba(0, 0, 0, 0.50);
+    background-color: #FFB563;
+}
+
+/*Navigation Bar*/
+#nav_container {
+    background-color: #A41623;
+    width: 100%;
+    height: 20px;
+    top: 0;
+    position: sticky;
+    z-index: 100;
+
+}
+
+#nav_container ul {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+
+#nav a {
+    color: white;
+    text-decoration: none;
+}
+
+#nav a:hover {
+    color: #e9b415;
+}
+
+/*Infographic*/
+
+#infographic {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-around;
+    min-height: 50px;
+    padding: 5px;
+}
+
+#infographic div {
+    padding: 30px;
+} 
+    
+/*Main Content*/
+
+#main-area {
+    display: flex;
+    justify-content: flex-start;
+    gap: 20px;
+    height: 300px;
+    padding: 5px;
+}
+
+#weekly-schedule {
+    flex: 3 1 0;
+    min-width: 0;
+    overflow-x: scroll;
+    order: 2;
+}
+
+#daily-schedule {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow-y: scroll;
+    order: 1;
+}
+
+
+/* trackers-dashboard */
+
+#trackers-dashboard {
+    display: flex;
+    justify-content: flex-start;
+    gap: 20px;
+    height: 300px;
+    margin: 0;
+    padding: 5px;
+}
+
+#habit-tracker {
+    flex: 6 1 0;
+    min-width: 0;
+    overflow-y: scroll;
+    order: 1;
+}
+
+#goal-tracker {
+    flex: 4 1 0;
+    min-width: 0;
+    overflow-y: scroll;
+    order: 2;
+}
+
+
