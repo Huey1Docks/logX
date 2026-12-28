@@ -11,10 +11,10 @@ class Task_Library:
 
 
 class Task:
-    def __init__(self, name=None):
+    def __init__(self, name=None, due_date=None, status=None):
         self.name = name
-        self.date = date.today()
-        self.status = "unchecked"
+        self.due_date = due_date if due_date else date.today()
+        self.status = status if status else "unchecked"
 
     def __repr__(self):
-        return f"Task({self.name},{self.date.isoformat()},{self.status}"
+        return f"Task({self.name},{self.due_date.isoformat()},{self.status}"

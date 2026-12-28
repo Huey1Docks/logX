@@ -1,6 +1,10 @@
-from logic import create_task
+from src.logic import create_task
+from pathlib import Path
 import readline
 import argparse
+
+BASE = Path(__file__).parent
+PATH = BASE / "stats.json"
 
 
 def main():
@@ -13,7 +17,7 @@ def main():
     # parser.add_argument("-s", action="stats", help="shows stats for all time")
 
     args = parser.parse_args()
-    test1 = create_task(args.name)
+    test1 = create_task(PATH, args.name)
     return
 
 

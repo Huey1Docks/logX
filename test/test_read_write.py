@@ -1,7 +1,7 @@
 import unittest
 from src.task_class import Task, Task_Library
 from src.read_write import read, write
-from src.logic import update_json
+from src.logic import create_task
 from pathlib import Path
 
 
@@ -16,7 +16,7 @@ class ReadWrite(unittest.TestCase):
 
     def test_write_eq(self):
         node = Task("node_test")
-        update_json(self.PATH, node)
+        create_task(self.PATH, node)
         file = read(self.PATH)
         key = list(file)
         self.assertEqual(key[0], node.name)
