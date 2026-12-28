@@ -14,6 +14,7 @@ def main():
 
     args = parser.parse_args()
     test1 = create_task(args.name)
+    return
 
 
 if __name__ == "__main__":
