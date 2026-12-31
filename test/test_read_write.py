@@ -1,22 +1,26 @@
 import unittest
-from src.task_class import Task, Task_Library
+from src.task_class import Task
 from src.read_write import read, write
 from src.logic import create_task
 from pathlib import Path
+import tempfile
+from datetime import date
 
 
 class ReadWrite(unittest.TestCase):
     def setUp(self):
-        self.BASE_DIR = Path(__file__).parent
-        self.PATH = self.BASE_DIR / "test_storage.json"
-        self.erase = write(self.PATH, {})
+        Task.instances.clear()
+        self.tmp = tempfile.TemporaryDirectory()
+        self.path = Path(self.tmp.name) / "tasks.json"
 
-    def test_read_eq(self):
-        self.assertEqual(read(self.PATH), {})
+    def tearDown(self):
+        self.tmp.cleanup()
 
-    def test_write_eq(self):
-        node = Task("node_test")
-        create_task(self.PATH, node)
-        file = read(self.PATH)
-        key = list(file)
-        self.assertEqual(key[0], node.name)
+    def test_create_task(self):
+        task = create_task(self.path, "test task")
+
+        self.assertEqual(task.name, "test task")
+        self.assertIsNone(task.due_date)
+        self.assertEqual(task.start_date, date.today())
+        self.assertEqual(task.completed_days, [])
+        self.assertTrue(self.path.exists())
